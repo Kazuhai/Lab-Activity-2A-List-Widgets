@@ -2,21 +2,21 @@
 
 ## Laboratory Discussion
 
-### Managing posts and notifications efficiently
+### Managing posts and notifications
 
-I store the newsfeed posts and notifications as lists of data and build their interface from those lists. The newsfeed uses a `ListView` builder to create a reusable `NewsfeedCard` for each post. Each post keeps its own author, date, text, reactions, and image settings, so I can add or edit a post by changing its data instead of duplicating the card layout.
+To keep the newsfeed easy to manage, I put the post details in a list and used `ListView.builder` to display them. Each item uses the same reusable `NewsfeedCard`, so I can add or update a post by changing its information instead of rebuilding the layout each time.
 
-Notifications follow the same approach: a list of notification entries is displayed using the reusable `NotificationWidget`. Each entry supplies the person's name, profile image, related post, and activity description, such as liking, commenting on, or sharing a post. The notification title uses the list's length to show the current total, keeping the displayed count in sync with the entries.
+I used the same idea for notifications. Their details are stored in a list and displayed with the reusable `NotificationWidget`. This keeps the notifications consistent, and the total shown in the title updates based on how many items are in the list.
 
 ### Enhancements, challenges, and solutions
 
-I enhanced the feed with individual post images, image placeholders where needed, profile pictures, like/comment/share actions, and a comment field. I also updated the app name to Facebook and made the comment field use the current user's profile picture rather than the post author's picture.
+I added profile photos, post images, like/comment/share actions, and a comment field to make the feed feel more complete. I also made the comment field show the current user's profile photo.
 
-One challenge was supporting posts that have different image states. Showing an empty image area for every post would make posts without pictures look incorrect. I addressed this by making the image URL optional and using a separate placeholder setting; a post can show its chosen image, show a placeholder, or omit the image area entirely.
+One challenge was handling posts that do not all have the same kind of image. Some posts have a photo, some need a placeholder, and others should not have an image area at all. I handled this by making the image optional and letting each post specify whether it should show an image or a placeholder.
 
-Another challenge was keeping repeated cards consistent while allowing different post and notification content. Reusable widgets and data-driven lists let each entry have distinct content without repeating layout code. I also varied notification activity descriptions and display the count from the notification list, so the activity labels and total are easier to maintain accurately.
+Another challenge was keeping the post cards and notifications consistent while still showing different information in each one. Reusable widgets helped me keep the layouts the same, while the lists provide the individual names, text, images, and activity details. Using the notification list length for the total also means I do not have to update the count separately when the list changes.
 
-### Run the application
+## Running the application
 
 ```bash
 flutter pub get
