@@ -1,4 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vicente_application_1/constants.dart';
 import 'package:vicente_application_1/screens/newsfeed_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,7 +19,15 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: appName,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: appPrimary,
+              primary: appPrimary,
+              secondary: appSecondary,
+            ),
+            scaffoldBackgroundColor: appBackground,
+          ),
           initialRoute: '/newsfeed',
           routes: {'/newsfeed': (context) => const NewsfeedScreen()},
         );

@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-const Color fbPrimary = Color(0xFF0167f8);
-const Color fbSecondary = Color(0xFF003b3b);
-const Color fbDarkPrimary = Color(0xFF021452);
-const Color fbLightPrimary = Color(0xFF74b7fb);
-const Color fbTextColorWhite = Color(0xFFEF0F0D);
+const String appName = 'Facebook';
+const String currentUserProfileImageUrl =
+    'https://i.pinimg.com/736x/55/4b/85/554b85b3b5150c46b579186d0ee6ea3e.jpg';
+
+const Color appPrimary = Color(0xFF176B87);
+const Color appSecondary = Color(0xFF64CCC5);
+const Color appDarkPrimary = Color(0xFF04364A);
+const Color appLightPrimary = Color(0xFFEAF8F7);
+const Color appBackground = Color(0xFFF3F6F8);
+const Color appTextColorWhite = Color(0xFFFFFFFF);

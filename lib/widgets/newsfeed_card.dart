@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:vicente_application_1/constants.dart';
 import 'package:vicente_application_1/widgets/feed_action_button.dart';
 import 'package:vicente_application_1/widgets/post_image.dart';
 import 'package:vicente_application_1/widgets/profile_avatar.dart';
@@ -6,20 +7,49 @@ import 'package:vicente_application_1/widgets/profile_avatar.dart';
 class NewsfeedCard extends StatefulWidget {
   const NewsfeedCard({
     super.key,
+    this.name = 'Mitya',
+    this.postNumber = '01',
+    this.date = 'October 11',
+    this.description =
+        "I don't know what we're doing, but apparently, we're doing it together. "
+        "One minute we're minding our own business, and the next we're somehow "
+        "caught up in the same chaos. Nobody knows the plan, nobody knows what's "
+        "going on, but somehow everyone is committed to making it work. "
+        "At this point, we're just going with the flow, trusting each other, "
+        "and hoping for the best. Whatever happens next, at least we're all "
+        "confused together.",
     this.imageUrl = 'https://i.pinimg.com/736x/90/56/43/905643ce9de034b119d4dbedf672d72f.jpg',
+    this.profileImageUrl = currentUserProfileImageUrl,
+    this.showPlaceholder = false,
+    this.likes = 177,
+    this.comments = 42,
+    this.shares = 5,
   });
 
+  final String name;
+  final String postNumber;
+  final String date;
+  final String description;
   final String? imageUrl;
+  final String profileImageUrl;
+  final bool showPlaceholder;
+  final int likes;
+  final int comments;
+  final int shares;
 
   @override
   State<NewsfeedCard> createState() => _NewsfeedCardState();
 }
 
 class _NewsfeedCardState extends State<NewsfeedCard> {
-  static const _profileImageUrl =
-      'https://i.pinimg.com/736x/55/4b/85/554b85b3b5150c46b579186d0ee6ea3e.jpg';
   var _isLiked = false;
-  var _likes = 177;
+  late int _likes;
+
+  @override
+  void initState() {
+    super.initState();
+    _likes = widget.likes;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +64,23 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             padding: const EdgeInsets.fromLTRB(14, 14, 8, 10),
             child: Row(
               children: [
-                const ProfileAvatar(imageUrl: _profileImageUrl),
+                ProfileAvatar(imageUrl: widget.profileImageUrl),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Mitya',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                        widget.name,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      SizedBox(height: 3),
+                      const SizedBox(height: 3),
                       Text(
-                        'October 11 · 🌐',
-                        style: TextStyle(color: Colors.black54, fontSize: 12),
+                        'Post #${widget.postNumber} · ${widget.date} · 🌐',
+                        style: const TextStyle(
+                          color: Colors.black54,
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                   ),
@@ -60,23 +93,27 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               ],
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(14, 0, 14, 8),
-            child: Text(
-  "I don't know what we're doing, but apparently, we're doing it together. "
-  "One minute we're minding our own business, and the next we're somehow "
-  "caught up in the same chaos. Nobody knows the plan, nobody knows what's "
-  "going on, but somehow everyone is committed to making it work. "
-  "At this point, we're just going with the flow, trusting each other, "
-  "and hoping for the best. Whatever happens next, at least we're all "
-  "confused together.",
-),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+            child: Text(widget.description),
           ),
           const Padding(
             padding: EdgeInsets.fromLTRB(14, 0, 14, 12),
-            child: Text('#hashtag', style: TextStyle(color: Color(0xFF1877F2))),
+            child: Text('#hashtag', style: TextStyle(color: appPrimary)),
           ),
-          if (widget.imageUrl != null && widget.imageUrl!.trim().isNotEmpty)
+          if (widget.showPlaceholder)
+            Container(
+              width: double.infinity,
+              height: 240,
+              color: Colors.grey.shade200,
+              child: Icon(
+                Icons.image_outlined,
+                size: 44,
+                color: Colors.grey.shade500,
+              ),
+            )
+          else if (widget.imageUrl != null &&
+              widget.imageUrl!.trim().isNotEmpty)
             PostImage(imageUrl: widget.imageUrl!),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -90,9 +127,9 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 const SizedBox(width: 6),
                 Text('$_likes', style: const TextStyle(color: Colors.black54)),
                 const Spacer(),
-                const Text(
-                  '42 Comments  ·  5 Shares',
-                  style: TextStyle(color: Colors.black54),
+                Text(
+                  '${widget.comments} Comments  ·  ${widget.shares} Shares',
+                  style: const TextStyle(color: Colors.black54),
                 ),
               ],
             ),
@@ -139,7 +176,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                const ProfileAvatar(imageUrl: _profileImageUrl, radius: 17),
+                ProfileAvatar(imageUrl: currentUserProfileImageUrl, radius: 17),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(

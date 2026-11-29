@@ -14,8 +14,24 @@ void main() {
     await tester.pumpWidget(const MainApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('facebook'), findsOneWidget);
+    expect(find.text('Facebook'), findsOneWidget);
     expect(find.byTooltip('Search'), findsOneWidget);
     expect(find.byTooltip('Messages'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Notifications'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Notifications (20)'), findsOneWidget);
+    expect(find.text('Notifications'), findsWidgets);
+    expect(find.text('Post: Sample Post'), findsOneWidget);
+    expect(find.text('Maya Dizon'), findsNothing);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Profile'), findsWidgets);
+    expect(find.text('Welcome to Facebook'), findsOneWidget);
   });
 }

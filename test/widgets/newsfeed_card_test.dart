@@ -10,7 +10,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: NewsfeedCard())),
+      MaterialApp(
+        home: Scaffold(body: ListView(children: const [NewsfeedCard()])),
+      ),
     );
 
     expect(find.byType(PostImage), findsOneWidget);
@@ -20,11 +22,19 @@ void main() {
 
   testWidgets('like button toggles the displayed like count', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: NewsfeedCard())),
+      MaterialApp(
+        home: Scaffold(body: ListView(children: const [NewsfeedCard()])),
+      ),
     );
 
     expect(find.text('177'), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.text('Like'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Like'));
     await tester.pump();
 
@@ -40,7 +50,11 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: NewsfeedCard(imageUrl: null))),
+      MaterialApp(
+        home: Scaffold(
+          body: ListView(children: const [NewsfeedCard(imageUrl: null)]),
+        ),
+      ),
     );
 
     expect(find.byType(PostImage), findsNothing);
