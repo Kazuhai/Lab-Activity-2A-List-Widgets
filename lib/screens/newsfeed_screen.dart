@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vicente_application_1/constants.dart';
 import 'package:vicente_application_1/screens/notification_screen.dart';
-import 'package:vicente_application_1/widgets/newsfeed_card.dart';
-import 'package:vicente_application_1/widgets/profile_avatar.dart';
+import 'package:vicente_application_1/screens/profile_screen.dart';
+import 'package:vicente_application_1/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatefulWidget {
   const NewsfeedScreen({super.key});
@@ -150,7 +150,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
     ),
   ];
 
-  static const _titles = [appName, 'Notifications', 'Profile'];
+  static const _titles = [appName, 'Notifications', currentUserName];
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +167,11 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
               ? 'Notifications (${NotificationScreen.notificationCount})'
               : _titles[_selectedIndex],
           style: TextStyle(
-            color: _selectedIndex == 0 ? appPrimary : appDarkPrimary,
+            color: _selectedIndex == 2
+                ? facebookBlue
+                : _selectedIndex == 1
+                ? appDarkPrimary
+                : appPrimary,
             fontSize: _selectedIndex == 0 ? 28 : 20,
             fontWeight: FontWeight.bold,
           ),
@@ -196,7 +200,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final post = _posts[index];
-              return NewsfeedCard(
+              return PostCard(
                 name: post.name,
                 postNumber: '${index + 1}',
                 date: post.date,
@@ -211,7 +215,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
             },
           ),
           const NotificationScreen(),
-          const _ProfileScreen(),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -247,8 +251,7 @@ class _Post {
     required this.shares,
     this.imageUrl,
     this.profileImageUrl = currentUserProfileImageUrl,
-    this.showPlaceholder = false,
-  });
+  }) : showPlaceholder = false;
 
   final String name;
   final String date;
@@ -259,27 +262,4 @@ class _Post {
   final String? imageUrl;
   final String profileImageUrl;
   final bool showPlaceholder;
-}
-
-class _ProfileScreen extends StatelessWidget {
-  const _ProfileScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const ProfileAvatar(
-            imageUrl: currentUserProfileImageUrl,
-            radius: 42,
-          ),
-          const SizedBox(height: 12),
-          Text('Your profile', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 4),
-          const Text('Welcome to $appName'),
-        ],
-      ),
-    );
-  }
 }

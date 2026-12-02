@@ -4,8 +4,8 @@ import 'package:vicente_application_1/widgets/feed_action_button.dart';
 import 'package:vicente_application_1/widgets/post_image.dart';
 import 'package:vicente_application_1/widgets/profile_avatar.dart';
 
-class NewsfeedCard extends StatefulWidget {
-  const NewsfeedCard({
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     this.name = 'Mitya',
     this.postNumber = '01',
@@ -38,10 +38,10 @@ class NewsfeedCard extends StatefulWidget {
   final int shares;
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   var _isLiked = false;
   late int _likes;
 
@@ -112,9 +112,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 color: Colors.grey.shade500,
               ),
             )
-          else if (widget.imageUrl != null &&
-              widget.imageUrl!.trim().isNotEmpty)
-            PostImage(imageUrl: widget.imageUrl!),
+          else if (widget.imageUrl != null)
+            PostImage(imageUrl: widget.imageUrl),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(

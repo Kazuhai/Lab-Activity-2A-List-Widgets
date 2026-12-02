@@ -5,7 +5,9 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vicente_application_1/constants.dart';
 
 import 'package:vicente_application_1/main.dart';
 
@@ -31,7 +33,33 @@ void main() {
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
+    final profileAppBar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(profileAppBar.backgroundColor, Colors.white);
+    expect((profileAppBar.title! as Text).style!.color, facebookBlue);
     expect(find.text('Profile'), findsWidgets);
-    expect(find.text('Welcome to Facebook'), findsOneWidget);
+    expect(find.text('Mitya'), findsWidgets);
+    expect(find.text('Posts'), findsOneWidget);
+    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Photos'), findsOneWidget);
+    expect(
+      find.textContaining('One coffee for me, one for Mr. Valeriy'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fatui Operative'), findsOneWidget);
+    expect(find.text('Snezhnayan Academy'), findsOneWidget);
+    expect(find.text('Reading and Chess'), findsOneWidget);
+
+    await tester.tap(find.text('Photos'));
+    await tester.pumpAndSettle();
+
+    final photosGrid = tester.widget<GridView>(find.byType(GridView));
+    expect(
+      (photosGrid.childrenDelegate as SliverChildListDelegate).children,
+      hasLength(6),
+    );
   });
 }

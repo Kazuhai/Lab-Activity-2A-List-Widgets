@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vicente_application_1/constants.dart';
 import 'package:vicente_application_1/widgets/profile_avatar.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     required this.name,
     required this.imageUrl,
     required this.post,
@@ -13,7 +13,7 @@ class NotificationWidget extends StatelessWidget {
   });
 
   final String name;
-  final String imageUrl;
+  final String? imageUrl;
   final String post;
   final String? activity;
   final String description;

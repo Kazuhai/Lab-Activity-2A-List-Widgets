@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vicente_application_1/widgets/notification_widget.dart';
+import 'package:vicente_application_1/widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -143,7 +143,7 @@ class NotificationScreen extends StatelessWidget {
         separatorBuilder: (context, index) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
           final notification = _notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: notification.name,
             imageUrl: notification.imageUrl,
             post: notification.post,
@@ -161,12 +161,11 @@ class _Notification {
     required this.name,
     required this.imageUrl,
     required this.post,
-    this.activity,
     required this.description,
-  });
+  }) : activity = null;
 
   final String name;
-  final String imageUrl;
+  final String? imageUrl;
   final String post;
   final String? activity;
   final String description;

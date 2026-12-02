@@ -1,22 +1,25 @@
-# Facebook - Flutter Newsfeed
+# Facebook Newsfeed App
 
-## Laboratory Discussion
+## Lab Activity 3: Discussion
 
-### Managing posts and notifications
+### How I reused the widgets
 
-To keep the newsfeed easy to manage, I put the post details in a list and used `ListView.builder` to display them. Each item uses the same reusable `NewsfeedCard`, so I can add or update a post by changing its information instead of rebuilding the layout each time.
+I used the same `PostCard` on the Home feed and on Mitya's profile. I pass the post details to it, so both places use the same post layout and Like, Comment, and Share buttons. I also reused `ProfileAvatar` for profile pictures and `CustomInfo` to show each notification.
 
-I used the same idea for notifications. Their details are stored in a list and displayed with the reusable `NotificationWidget`. This keeps the notifications consistent, and the total shown in the title updates based on how many items are in the list.
+### Challenges I faced
 
-### Enhancements, challenges, and solutions
+One challenge was dealing with images. Some are online links, while others can be app assets, and sometimes an image link is empty or does not load. I added shared image handling and fallback icons/placeholders so the screen still looks okay when that happens. The profile cover is saved as an app asset so it loads reliably.
 
-I added profile photos, post images, like/comment/share actions, and a comment field to make the feed feel more complete. I also made the comment field show the current user's profile photo.
+Another challenge was putting tabs inside a scrollable profile screen. I gave the tab content its own height so the Posts list and Photos grid can scroll without taking over the whole page.
 
-One challenge was handling posts that do not all have the same kind of image. Some posts have a photo, some need a placeholder, and others should not have an image area at all. I handled this by making the image optional and letting each post specify whether it should show an image or a placeholder.
+### Enhancements I added
 
-Another challenge was keeping the post cards and notifications consistent while still showing different information in each one. Reusable widgets helped me keep the layouts the same, while the lists provide the individual names, text, images, and activity details. Using the notification list length for the total also means I do not have to update the count separately when the list changes.
+- Changed the profile name to Mitya and updated the follower and following counts.
+- Added the cover image, About details, and six photos.
+- Reused the feed post widget for Mitya's profile post.
+- Kept a placeholder available if a post or notification image is missing.
 
-## Running the application
+## Run the app
 
 ```bash
 flutter pub get
