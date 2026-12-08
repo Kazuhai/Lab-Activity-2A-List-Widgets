@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vicente_application_1/constants.dart';
 import 'package:vicente_application_1/screens/notification_screen.dart';
+import 'package:vicente_application_1/screens/post_detail_screen.dart';
 import 'package:vicente_application_1/screens/profile_screen.dart';
 import 'package:vicente_application_1/widgets/post_card.dart';
 
@@ -211,6 +212,34 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
                 likes: post.likes,
                 comments: post.comments,
                 shares: post.shares,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PostDetailScreen(
+                        name: post.name,
+                        date: post.date,
+                        profileImageUrl: post.profileImageUrl,
+                        imageUrl: post.imageUrl,
+                        commentCount: post.comments,
+                        likeCount: post.likes,
+                      ),
+                    ),
+                  );
+                },
+                onCommentsPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PostDetailScreen(
+                        name: post.name,
+                        date: post.date,
+                        profileImageUrl: post.profileImageUrl,
+                        imageUrl: post.imageUrl,
+                        commentCount: post.comments,
+                        likeCount: post.likes,
+                      ),
+                    ),
+                  );
+                },
               );
             },
           ),

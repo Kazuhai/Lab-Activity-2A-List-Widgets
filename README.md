@@ -1,5 +1,17 @@
 # Facebook Newsfeed App
 
+## Lab Activity 4A: Interactive Widgets
+
+### Post detail screen and reusable widgets
+
+The Comment action on each newsfeed post opens a detail screen with the post
+image, author information, and Like, Comment, and Share actions. It reuses the
+`ProfileAvatar`, `PostImage`, and `FeedActionButton` widgets used elsewhere in
+the app. Like toggles the reaction, and the comment composer updates the
+comment count.
+
+The `ProfileAvatar` widget is also shared between the post and comment areas.
+
 ## Lab Activity 3: Discussion
 
 ### How I reused the widgets
